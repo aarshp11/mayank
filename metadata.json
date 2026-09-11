@@ -1,0 +1,7 @@
+{
+  "name": "Crumb Club",
+  "description": "Global D2C cake and dessert lifestyle brand for Gen Z and Millennials, featuring custom cake builder, mood discovery, and express gifting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

@@ -9,6 +9,7 @@ import { OccasionShowcase } from './components/OccasionShowcase';
 import { GiftingSection } from './components/GiftingSection';
 import { LimitedDropBanner } from './components/LimitedDropBanner';
 import { CakeDumpsReviews } from './components/CakeDumpsReviews';
+import { BlogSection } from './components/BlogSection';
 import { BrandStory } from './components/BrandStory';
 import { Footer } from './components/Footer';
 import { BirthdayReminderBanner, BirthdayReminderModal } from './components/BirthdayReminderModal';
@@ -37,6 +38,7 @@ const AppContent: React.FC = () => {
         <LimitedDropBanner />
         <GiftingSection />
         <CakeDumpsReviews />
+        <BlogSection />
         <BrandStory />
       </main>
 

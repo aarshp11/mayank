@@ -148,13 +148,22 @@ export const Header: React.FC = () => {
                 const el = document.getElementById('occasions-section');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }} 
-              className="hover:text-[#E93B81] transition-colors uppercase tracking-wider text-xs cursor-pointer"
+              className="hover:text-[#E93B81] transition-colors uppercase tracking-wider text-xs cursor-pointer whitespace-nowrap shrink-0"
             >
               Occasions
             </button>
             <button 
+              onClick={() => {
+                const el = document.getElementById('blog-section');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }} 
+              className="hover:text-[#E93B81] transition-colors uppercase tracking-wider text-xs cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Journal
+            </button>
+            <button 
               onClick={() => setIsCustomBuilderOpen(true)} 
-              className="hover:text-[#E93B81] transition-colors uppercase tracking-wider text-xs cursor-pointer font-bold text-[#D92B6B] flex items-center gap-1"
+              className="hover:text-[#E93B81] transition-colors uppercase tracking-wider text-xs cursor-pointer font-bold text-[#D92B6B] flex items-center gap-1 whitespace-nowrap shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               Design Studio
@@ -318,6 +327,10 @@ export const Header: React.FC = () => {
           const el = document.getElementById('occasions-section');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }} className="hover:text-[#E93B81]">Occasions</button>
+        <button onClick={() => {
+          const el = document.getElementById('blog-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }} className="hover:text-[#E93B81]">Journal</button>
         <button onClick={() => setIsTrackingOpen(true)} className="hover:text-[#E93B81]">Track Order</button>
       </div>
 

@@ -162,11 +162,21 @@ export const Footer: React.FC = () => {
               EXPERIENCE
             </h4>
             <ul className="space-y-2 text-neutral-400">
+              <li>
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('blog-section');
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
+                  The Crumb Journal (Blog)
+                </button>
+              </li>
               <li><span className="hover:text-white cursor-pointer">Cake Care & Temperature Guide</span></li>
               <li><span className="hover:text-white cursor-pointer">Chilled Van Delivery Zones</span></li>
               <li><span className="hover:text-white cursor-pointer">Allergens & 100% Eggless Menu</span></li>
               <li><span className="hover:text-white cursor-pointer">Customer Photo Dumps</span></li>
-              <li><span className="hover:text-white cursor-pointer">Wholesale & Brand Collabs</span></li>
             </ul>
           </div>
 

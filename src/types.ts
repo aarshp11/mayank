@@ -180,3 +180,30 @@ export interface BirthdayReminder {
   notes?: string;
   favoriteFlavour?: string;
 }
+
+export interface BlogArticleSection {
+  heading: string;
+  paragraphs: string[];
+  callout?: {
+    label: string;
+    quote: string;
+  };
+}
+
+export interface BlogArticle {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  category: 'Craft & Ingredients' | 'Culture & Joy' | 'Tasting Guide';
+  author: string;
+  authorRole: string;
+  publishedAt: string;
+  readTime: string;
+  coverImage: string;
+  coverAlt: string;
+  excerpt: string;
+  keyTakeaways: string[];
+  sections: BlogArticleSection[];
+  recommendedProductIds: string[];
+}

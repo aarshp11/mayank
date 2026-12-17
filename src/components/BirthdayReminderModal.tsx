@@ -83,8 +83,8 @@ export const BirthdayReminderModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#FAF8F5] rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-[#EAE4DC] animate-in zoom-in-95">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
+      <div className="bg-[#FAF8F5] rounded-none sm:rounded-3xl max-w-lg w-full h-full sm:h-auto sm:max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-[#EAE4DC] animate-in zoom-in-95">
         
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-neutral-200">
@@ -103,7 +103,8 @@ export const BirthdayReminderModal: React.FC = () => {
           </div>
           <button
             onClick={() => setIsBirthdayModalOpen(false)}
-            className="p-1.5 rounded-full hover:bg-neutral-200 text-neutral-500"
+            aria-label="Close birthday reminders"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-200 text-neutral-500 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -156,19 +157,19 @@ export const BirthdayReminderModal: React.FC = () => {
           <p className="text-xs font-bold uppercase tracking-wider text-neutral-600">
             Add Someone to Sweet List:
           </p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
               type="text"
               placeholder="Name (e.g. Maya)"
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
+              className="px-3 py-2.5 text-base sm:text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
             />
             <select
               value={relationship}
               onChange={(e) => setRelationship(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
+              className="px-3 py-2.5 text-base sm:text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
             >
               <option>Best Friend</option>
               <option>Partner</option>
@@ -179,26 +180,26 @@ export const BirthdayReminderModal: React.FC = () => {
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <input
               type="date"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
               required
-              className="px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
+              className="px-3 py-2.5 text-base sm:text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
             />
             <input
               type="text"
               placeholder="Favorite cake flavour"
               value={flavour}
               onChange={(e) => setFlavour(e.target.value)}
-              className="px-3 py-2 text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
+              className="px-3 py-2.5 text-base sm:text-xs rounded-xl border border-neutral-200 bg-white focus:outline-none focus:border-[#E93B81]"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full py-2.5 bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full py-3 min-h-[44px] bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-xl text-xs font-black uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Save Birthday Alert</span>

@@ -12,6 +12,14 @@ import {
 import { INITIAL_PRODUCTS } from '../data/products';
 import { SUPPORTED_COUNTRIES, DeliveryCountry } from '../data/currencies';
 import { INITIAL_CAKE_DUMPS } from '../data/cakeDumps';
+import { BLOG_ARTICLES } from '../data/blogArticles';
+import {
+  DEFAULT_SEO,
+  CATEGORY_SEO,
+  applyPageSEO,
+  buildProductSEO,
+  buildArticleSEO,
+} from '../utils/seo';
 
 interface StoreContextType {
   products: Product[];
@@ -33,6 +41,8 @@ interface StoreContextType {
   isAccountModalOpen: boolean;
   isAdminCMSOpen: boolean;
   selectedProductForModal: Product | null;
+  activeArticleSlug: string | null;
+  isNotFound: boolean;
   searchQuery: string;
   activeFilterMood: string | null;
   activeFilterOccasion: string | null;
@@ -63,6 +73,9 @@ interface StoreContextType {
   setIsAccountModalOpen: (open: boolean) => void;
   setIsAdminCMSOpen: (open: boolean) => void;
   setSelectedProductForModal: (product: Product | null) => void;
+  setActiveArticleSlug: (slug: string | null) => void;
+  setIsNotFound: (notFound: boolean) => void;
+  navigateToHome: () => void;
   setSearchQuery: (query: string) => void;
   setActiveFilterMood: (mood: string | null) => void;
   setActiveFilterOccasion: (occasion: string | null) => void;
@@ -131,7 +144,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             quantity: 1,
             priceINR: 1299,
             message: 'hbd gorgeous',
-            image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop',
+            image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=75&w=400&h=400&auto=format&fit=crop&fm=webp',
           }
         ],
         addOns: [
@@ -189,10 +202,188 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isAccountModalOpen, setIsAccountModalOpen] = useState(false);
   const [isAdminCMSOpen, setIsAdminCMSOpen] = useState(false);
   const [selectedProductForModal, setSelectedProductForModal] = useState<Product | null>(null);
+  const [activeArticleSlug, setActiveArticleSlug] = useState<string | null>(null);
+  const [isNotFound, setIsNotFound] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFilterMood, setActiveFilterMood] = useState<string | null>(null);
   const [activeFilterOccasion, setActiveFilterOccasion] = useState<string | null>(null);
   const [activeFilterCategory, setActiveFilterCategory] = useState<string>('all');
+
+  const navigateToHome = () => {
+    setIsNotFound(false);
+    setSelectedProductForModal(null);
+    setActiveArticleSlug(null);
+    setIsCustomBuilderOpen(false);
+    setActiveFilterMood(null);
+    setActiveFilterOccasion(null);
+    setActiveFilterCategory('all');
+    applyPageSEO(DEFAULT_SEO);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Sync clean SEO URLs on initial load & browser back/forward
+  useEffect(() => {
+    const syncFromPath = () => {
+      const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+      if (path === '/') {
+        setIsNotFound(false);
+        setActiveArticleSlug(null);
+        setSelectedProductForModal(null);
+        return;
+      }
+      if (path.startsWith('/journal/')) {
+        const slug = path.replace('/journal/', '');
+        const found = BLOG_ARTICLES.find((a) => a.slug === slug);
+        if (found) {
+          setIsNotFound(false);
+          setActiveArticleSlug(found.slug);
+          setSelectedProductForModal(null);
+          setIsCustomBuilderOpen(false);
+          return;
+        }
+        setIsNotFound(true);
+        return;
+      }
+      if (path === '/journal') {
+        setIsNotFound(false);
+        setActiveArticleSlug(null);
+        setTimeout(() => document.getElementById('blog-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
+        return;
+      }
+      if (path === '/occasions') {
+        setIsNotFound(false);
+        setTimeout(() => document.getElementById('occasions-section')?.scrollIntoView({ behavior: 'smooth' }), 100);
+        return;
+      }
+      if (path.startsWith('/cakes/')) {
+        const slug = path.replace('/cakes/', '');
+        const found = products.find((p) => p.slug === slug);
+        if (found) {
+          setIsNotFound(false);
+          setSelectedProductForModal(found);
+          setActiveArticleSlug(null);
+          return;
+        }
+        setIsNotFound(true);
+        return;
+      }
+      if (path === '/custom-cake-studio') {
+        setIsNotFound(false);
+        setIsCustomBuilderOpen(true);
+        return;
+      }
+      if (path === '/bento-cakes') {
+        setIsNotFound(false);
+        setActiveFilterCategory('bento');
+        return;
+      }
+      if (path === '/bestsellers') {
+        setIsNotFound(false);
+        setActiveFilterCategory('bestsellers');
+        return;
+      }
+      if (path === '/new-drops') {
+        setIsNotFound(false);
+        setActiveFilterCategory('new-drops');
+        return;
+      }
+      if (path === '/birthday-cakes') {
+        setIsNotFound(false);
+        setActiveFilterCategory('birthday');
+        return;
+      }
+      if (path === '/celebration-cakes') {
+        setIsNotFound(false);
+        setActiveFilterCategory('celebration');
+        return;
+      }
+      if (path === '/fudge-brownies') {
+        setIsNotFound(false);
+        setActiveFilterCategory('brownies');
+        return;
+      }
+      if (path === '/cake-gift-boxes') {
+        setIsNotFound(false);
+        setActiveFilterCategory('gifting');
+        return;
+      }
+      if (path === '/cakes') {
+        setIsNotFound(false);
+        setActiveFilterCategory('all');
+        return;
+      }
+      setIsNotFound(true);
+    };
+
+    syncFromPath();
+    window.addEventListener('popstate', syncFromPath);
+    return () => window.removeEventListener('popstate', syncFromPath);
+  }, []);
+
+  // Update <title>, <meta description>, self-referencing canonical, OG tags, and JSON-LD dynamically
+  useEffect(() => {
+    if (isNotFound) {
+      applyPageSEO(
+        {
+          title: 'Page Not Found (404) | Crumb Club',
+          description:
+            'The page you requested could not be found. Browse our 100% eggless birthday cakes, Korean bento boxes, and custom cake studio.',
+          path: window.location.pathname || '/404',
+          robots: 'noindex, follow',
+        },
+        false
+      );
+      return;
+    }
+    if (selectedProductForModal) {
+      applyPageSEO(buildProductSEO(selectedProductForModal));
+      return;
+    }
+    if (activeArticleSlug) {
+      const article = BLOG_ARTICLES.find((a) => a.slug === activeArticleSlug);
+      if (article) {
+        applyPageSEO(buildArticleSEO(article));
+        return;
+      }
+    }
+    if (isCustomBuilderOpen) {
+      applyPageSEO({
+        title: 'Custom Cake Design Studio | Crumb Club',
+        description:
+          'Design your bespoke 100% eggless cake online. Choose cake size, sponge flavor, Lambeth piping style, frosting colors, toppers, and piped text.',
+        path: '/custom-cake-studio',
+      });
+      return;
+    }
+    if (activeFilterCategory !== 'all' && CATEGORY_SEO[activeFilterCategory]) {
+      applyPageSEO(CATEGORY_SEO[activeFilterCategory]);
+      return;
+    }
+    const currentPath = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    if (currentPath === '/occasions') {
+      applyPageSEO({
+        title: 'Shop Cakes by Occasion & Celebration | Crumb Club',
+        description:
+          'Find 100% eggless cakes for birthdays, anniversaries, friendships, graduations, and everyday celebrations with chilled delivery.',
+        path: '/occasions',
+      });
+      return;
+    }
+    if (currentPath === '/journal') {
+      applyPageSEO({
+        title: 'The Crumb Journal – Cake Craft & Stories | Crumb Club',
+        description:
+          'Read long-form essays from Crumb Club on zero-fondant cake craft, why cakes bring joy, and our pastry tasting guide.',
+        path: '/journal',
+      });
+      return;
+    }
+    if (currentPath === '/cakes') {
+      applyPageSEO(CATEGORY_SEO.all);
+      return;
+    }
+    applyPageSEO(DEFAULT_SEO, window.location.pathname !== '/');
+  }, [isNotFound, selectedProductForModal, activeArticleSlug, isCustomBuilderOpen, activeFilterCategory]);
 
   // Persistence
   useEffect(() => {
@@ -354,6 +545,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       isAccountModalOpen,
       isAdminCMSOpen,
       selectedProductForModal,
+      activeArticleSlug,
+      isNotFound,
       searchQuery,
       activeFilterMood,
       activeFilterOccasion,
@@ -382,6 +575,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       setIsAccountModalOpen,
       setIsAdminCMSOpen,
       setSelectedProductForModal,
+      setActiveArticleSlug,
+      setIsNotFound,
+      navigateToHome,
       setSearchQuery,
       setActiveFilterMood,
       setActiveFilterOccasion,

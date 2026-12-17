@@ -65,24 +65,24 @@ export const LimitedDropBanner: React.FC = () => {
               </div>
 
               {/* Countdown Clocks */}
-              <div className="flex items-center gap-3 pt-2">
-                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-3 text-center min-w-[70px]">
-                  <span className="font-mono font-black text-2xl text-white block">{timeLeft.days}</span>
+              <div className="grid grid-cols-4 gap-2 sm:flex sm:items-center sm:gap-3 pt-2 max-w-sm sm:max-w-none">
+                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-2.5 sm:p-3 text-center sm:min-w-[70px]">
+                  <span className="font-mono font-black text-xl sm:text-2xl text-white block tabular-nums">{timeLeft.days}</span>
                   <span className="text-[10px] font-bold text-neutral-400 uppercase">Days</span>
                 </div>
-                <div className="text-xl font-bold text-neutral-600">:</div>
-                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-3 text-center min-w-[70px]">
-                  <span className="font-mono font-black text-2xl text-white block">{timeLeft.hours}</span>
+                <div className="hidden sm:block text-xl font-bold text-neutral-600">:</div>
+                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-2.5 sm:p-3 text-center sm:min-w-[70px]">
+                  <span className="font-mono font-black text-xl sm:text-2xl text-white block tabular-nums">{timeLeft.hours}</span>
                   <span className="text-[10px] font-bold text-neutral-400 uppercase">Hours</span>
                 </div>
-                <div className="text-xl font-bold text-neutral-600">:</div>
-                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-3 text-center min-w-[70px]">
-                  <span className="font-mono font-black text-2xl text-white block">{timeLeft.minutes}</span>
+                <div className="hidden sm:block text-xl font-bold text-neutral-600">:</div>
+                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-2.5 sm:p-3 text-center sm:min-w-[70px]">
+                  <span className="font-mono font-black text-xl sm:text-2xl text-white block tabular-nums">{timeLeft.minutes}</span>
                   <span className="text-[10px] font-bold text-neutral-400 uppercase">Mins</span>
                 </div>
-                <div className="text-xl font-bold text-neutral-600">:</div>
-                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-3 text-center min-w-[70px]">
-                  <span className="font-mono font-black text-2xl text-purple-400 block">{timeLeft.seconds}</span>
+                <div className="hidden sm:block text-xl font-bold text-neutral-600">:</div>
+                <div className="bg-neutral-800 border border-neutral-700 rounded-2xl p-2.5 sm:p-3 text-center sm:min-w-[70px]">
+                  <span className="font-mono font-black text-xl sm:text-2xl text-purple-400 block tabular-nums">{timeLeft.seconds}</span>
                   <span className="text-[10px] font-bold text-neutral-400 uppercase">Secs</span>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export const LimitedDropBanner: React.FC = () => {
               <div className="pt-2">
                 <button
                   onClick={() => setSelectedProductForModal(dropProduct)}
-                  className="px-8 py-3.5 bg-purple-600 hover:bg-purple-500 text-white rounded-full font-black text-xs uppercase tracking-wider transition-colors shadow-lg shadow-purple-600/30 cursor-pointer"
+                  className="w-full sm:w-auto px-8 py-3.5 min-h-[48px] bg-purple-600 hover:bg-purple-500 text-white rounded-full font-black text-xs uppercase tracking-wider transition-colors shadow-lg shadow-purple-600/30 cursor-pointer"
                 >
                   Claim From This Drop ({formatPrice(dropProduct.priceINR, currency)})
                 </button>
@@ -105,16 +105,21 @@ export const LimitedDropBanner: React.FC = () => {
               >
                 <img
                   src={dropProduct.image}
-                  alt={dropProduct.name}
-                  className="w-full h-72 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
+                  alt={`${dropProduct.name} limited batch cake`}
+                  width={720}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-64 sm:h-80 object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-                  <div>
-                    <p className="font-bold text-white text-base">{dropProduct.name}</p>
-                    <p className="text-xs text-neutral-300">{dropProduct.defaultSize}</p>
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="font-bold text-white text-base truncate">{dropProduct.name}</p>
+                    <p className="text-xs text-neutral-300 truncate">{dropProduct.defaultSize}</p>
                   </div>
-                  <span className="px-3 py-1.5 bg-white text-black font-extrabold text-xs rounded-full">
+                  <span className="px-3 py-1.5 bg-white text-black font-extrabold text-xs rounded-full shrink-0">
                     View Drop
                   </span>
                 </div>

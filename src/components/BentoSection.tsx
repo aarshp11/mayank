@@ -118,7 +118,12 @@ export const BentoSection: React.FC = () => {
                 <div className="relative aspect-square rounded-2xl overflow-hidden bg-neutral-100 mb-4">
                   <img
                     src={bento.image}
-                    alt={bento.name}
+                    alt={`${bento.name} Korean bento cake`}
+                    width={720}
+                    height={720}
+                    loading="lazy"
+                    decoding="async"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-2 left-2 bg-[#E93B81] text-white text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">
@@ -139,12 +144,12 @@ export const BentoSection: React.FC = () => {
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-neutral-100 flex items-center justify-between">
-                  <span className="font-extrabold text-base text-[#1A1615]">
+                  <span className="font-extrabold text-base text-[#1A1615] tabular-nums">
                     {formatPrice(bento.priceINR, currency)}
                   </span>
                   <button
                     onClick={() => handleQuickAddBento(bento)}
-                    className="px-3.5 py-1.5 bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer"
+                    className="px-4 py-2.5 min-h-[44px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Quick Add
                   </button>

@@ -61,30 +61,40 @@ export const BrandStory: React.FC = () => {
           </div>
 
           {/* Right Editorial Image Duo */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-4">
               <div className="rounded-3xl overflow-hidden aspect-[4/5] border border-white/10 shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop"
-                  alt="Pastry Chef Handcrafting Cake"
+                  src="https://images.unsplash.com/photo-1509440159596-0249088772ff?q=78&w=640&h=800&auto=format&fit=crop&fm=webp"
+                  alt="Artisan pastry chef handcrafting small-batch Crumb Club sponge cake"
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 text-center">
-                <span className="font-mono font-black text-2xl text-[#E93B81] block">48 Hours</span>
+                <span className="font-mono font-black text-xl sm:text-2xl text-[#E93B81] block">48 Hours</span>
                 <span className="text-[11px] text-neutral-400 uppercase tracking-wider">From Oven to Doorstep</span>
               </div>
             </div>
 
             <div className="space-y-4 pt-8">
               <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-4 text-center">
-                <span className="font-mono font-black text-2xl text-white block">0% Fondant</span>
+                <span className="font-mono font-black text-xl sm:text-2xl text-white block">0% Fondant</span>
                 <span className="text-[11px] text-neutral-400 uppercase tracking-wider">100% Real Whipped Frosting</span>
               </div>
               <div className="rounded-3xl overflow-hidden aspect-[4/5] border border-white/10 shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop"
-                  alt="Velvet Chocolate Glaze"
+                  src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=640&h=800&auto=format&fit=crop&fm=webp"
+                  alt="Velvet Valrhona dark chocolate ganache glaze on a layered Crumb Club cake"
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
               </div>

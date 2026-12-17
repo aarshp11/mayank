@@ -16,35 +16,35 @@ const OCCASIONS: OccasionCardData[] = [
     id: 'birthday',
     title: 'BIRTHDAY',
     tagline: 'Another year. Another cake.',
-    image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
     badge: 'MOST POPULAR',
   },
   {
     id: 'anniversary',
     title: 'ANNIVERSARY',
     tagline: 'Still obsessed.',
-    image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
     badge: 'ROMANCE',
   },
   {
     id: 'friendship',
     title: 'FRIENDSHIP',
     tagline: 'For your favourite idiots.',
-    image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
     badge: 'MEME & BENTO',
   },
   {
     id: 'graduation',
     title: 'GRADUATION',
     tagline: 'You actually did it.',
-    image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
     badge: 'CELEBRATION',
   },
   {
     id: 'just-because',
     title: 'JUST BECAUSE',
     tagline: 'No occasion needed.',
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
     badge: 'SOLO TREAT',
   },
 ];
@@ -88,7 +88,12 @@ export const OccasionShowcase: React.FC = () => {
               {/* Background Image with Dark Vignette */}
               <img
                 src={occ.image}
-                alt={occ.title}
+                alt={`${occ.title.toLowerCase()} celebration cake by Crumb Club`}
+                width={600}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>

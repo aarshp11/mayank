@@ -15,12 +15,21 @@ const CATEGORIES: CategoryFilter[] = [
 ];
 
 export const BlogSection: React.FC = () => {
-  const { products, currency, setSelectedProductForModal, setIsCustomBuilderOpen } = useStore();
+  const {
+    products,
+    currency,
+    setSelectedProductForModal,
+    setIsCustomBuilderOpen,
+    activeArticleSlug,
+    setActiveArticleSlug,
+  } = useStore();
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
-  const [selectedArticle, setSelectedArticle] = useState<BlogArticle | null>(null);
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const [readProgress, setReadProgress] = useState(0);
   const readerScrollRef = useRef<HTMLDivElement | null>(null);
+
+  const selectedArticle =
+    BLOG_ARTICLES.find((a) => a.slug === activeArticleSlug) || null;
 
   const filteredArticles =
     activeCategory === 'All'
@@ -30,12 +39,12 @@ export const BlogSection: React.FC = () => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && selectedArticle) {
-        setSelectedArticle(null);
+        setActiveArticleSlug(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedArticle]);
+  }, [selectedArticle, setActiveArticleSlug]);
 
   useEffect(() => {
     if (selectedArticle) {
@@ -66,7 +75,7 @@ export const BlogSection: React.FC = () => {
     const currentIndex = BLOG_ARTICLES.findIndex((a) => a.id === selectedArticle.id);
     if (currentIndex === -1) return;
     const nextIndex = (currentIndex + delta + BLOG_ARTICLES.length) % BLOG_ARTICLES.length;
-    setSelectedArticle(BLOG_ARTICLES[nextIndex]);
+    setActiveArticleSlug(BLOG_ARTICLES[nextIndex].slug);
   };
 
   const recommendedProducts = selectedArticle
@@ -76,6 +85,7 @@ export const BlogSection: React.FC = () => {
   return (
     <section
       id="blog-section"
+      aria-labelledby="journal-heading"
       className="py-16 sm:py-24 bg-[#FAF8F5] border-b border-[#EAE4DC]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,6 +96,7 @@ export const BlogSection: React.FC = () => {
               The Crumb Journal
             </p>
             <h2
+              id="journal-heading"
               className="font-display font-black text-3xl sm:text-5xl text-[#1A1615] tracking-tight uppercase leading-[1.02]"
               style={{ textWrap: 'balance' }}
             >
@@ -110,10 +121,11 @@ export const BlogSection: React.FC = () => {
               return (
                 <button
                   key={category}
+                  type="button"
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E93B81] ${
+                  className={`px-3.5 py-2.5 min-h-[40px] rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E93B81] ${
                     isActive
                       ? 'bg-[#1A1615] text-white shadow-sm'
                       : 'text-neutral-700 hover:text-[#1A1615] hover:bg-white/60'
@@ -141,9 +153,12 @@ export const BlogSection: React.FC = () => {
             >
               <div>
                 {/* Cover Media */}
-                <button
-                  type="button"
-                  onClick={() => setSelectedArticle(article)}
+                <a
+                  href={`/journal/${article.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveArticleSlug(article.slug);
+                  }}
                   className="relative w-full aspect-[4/3] overflow-hidden bg-[#F1ECE4] block text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E93B81]"
                   aria-label={`Read article: ${article.title}`}
                 >
@@ -151,6 +166,10 @@ export const BlogSection: React.FC = () => {
                     <img
                       src={article.coverImage}
                       alt={article.coverAlt}
+                      width={800}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => handleImageError(article.id)}
                       className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
@@ -163,7 +182,7 @@ export const BlogSection: React.FC = () => {
                       </span>
                     </div>
                   )}
-                </button>
+                </a>
 
                 {/* Card Copy */}
                 <div className="p-6 sm:p-7 space-y-3">
@@ -182,13 +201,16 @@ export const BlogSection: React.FC = () => {
                     className="font-display font-extrabold text-xl sm:text-[22px] text-[#1A1615] leading-snug tracking-tight group-hover:text-[#E93B81] transition-colors"
                     style={{ textWrap: 'balance' }}
                   >
-                    <button
-                      type="button"
-                      onClick={() => setSelectedArticle(article)}
+                    <a
+                      href={`/journal/${article.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setActiveArticleSlug(article.slug);
+                      }}
                       className="text-left cursor-pointer focus-visible:outline-none focus-visible:underline"
                     >
                       {article.title}
-                    </button>
+                    </a>
                   </h3>
 
                   <p className="text-sm text-neutral-600 leading-relaxed line-clamp-3">
@@ -208,14 +230,17 @@ export const BlogSection: React.FC = () => {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedArticle(article)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1A1615] hover:bg-[#E93B81] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E93B81]"
+                <a
+                  href={`/journal/${article.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setActiveArticleSlug(article.slug);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-full bg-[#1A1615] hover:bg-[#E93B81] text-white text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E93B81]"
                 >
                   <span>Read Essay</span>
                   <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                </a>
               </div>
             </article>
           ))}
@@ -228,7 +253,7 @@ export const BlogSection: React.FC = () => {
           role="dialog"
           aria-modal="true"
           aria-labelledby="article-reader-title"
-          onClick={() => setSelectedArticle(null)}
+          onClick={() => setActiveArticleSlug(null)}
           className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-0 sm:p-6"
         >
           <div
@@ -237,7 +262,7 @@ export const BlogSection: React.FC = () => {
           >
             {/* Top Sticky Reader Bar */}
             <div className="bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#EAE4DC] shrink-0">
-              <div className="px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+              <div className="px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-2 text-xs font-medium text-[#7A7269] min-w-0">
                   <span className="font-bold text-[#E93B81] whitespace-nowrap shrink-0">
                     {selectedArticle.category}
@@ -254,7 +279,7 @@ export const BlogSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openArticleByOffset(-1)}
-                    className="p-2 rounded-full border border-[#E0D8CE] hover:bg-white text-[#1A1615] transition-colors cursor-pointer"
+                    className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#E0D8CE] hover:bg-white text-[#1A1615] transition-colors cursor-pointer"
                     aria-label="Previous article"
                     title="Previous article"
                   >
@@ -263,7 +288,7 @@ export const BlogSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openArticleByOffset(1)}
-                    className="p-2 rounded-full border border-[#E0D8CE] hover:bg-white text-[#1A1615] transition-colors cursor-pointer"
+                    className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-[#E0D8CE] hover:bg-white text-[#1A1615] transition-colors cursor-pointer"
                     aria-label="Next article"
                     title="Next article"
                   >
@@ -271,8 +296,8 @@ export const BlogSection: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSelectedArticle(null)}
-                    className="ml-1 p-2 rounded-full bg-[#1A1615] hover:bg-[#E93B81] text-white transition-colors cursor-pointer"
+                    onClick={() => setActiveArticleSlug(null)}
+                    className="ml-1 p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#1A1615] hover:bg-[#E93B81] text-white transition-colors cursor-pointer"
                     aria-label="Close article reader"
                   >
                     <X className="w-4 h-4" />
@@ -295,7 +320,7 @@ export const BlogSection: React.FC = () => {
               onScroll={handleReaderScroll}
               className="flex-1 overflow-y-auto px-5 sm:px-10 py-8 sm:py-12"
             >
-              <div className="max-w-2xl mx-auto space-y-8">
+              <article className="max-w-2xl mx-auto space-y-8">
                 {/* Article Header */}
                 <header className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-[#7A7269] font-medium">
@@ -308,13 +333,13 @@ export const BlogSection: React.FC = () => {
                     <span className="tabular-nums">{selectedArticle.readTime}</span>
                   </div>
 
-                  <h1
+                  <h2
                     id="article-reader-title"
-                    className="font-display font-black text-3xl sm:text-5xl text-[#1A1615] tracking-tight leading-[1.06]"
+                    className="font-display font-black text-2xl sm:text-5xl text-[#1A1615] tracking-tight leading-[1.08]"
                     style={{ textWrap: 'balance' }}
                   >
                     {selectedArticle.title}
-                  </h1>
+                  </h2>
 
                   <p className="font-editorial italic text-xl sm:text-2xl text-[#574F49] leading-snug">
                     {selectedArticle.subtitle}
@@ -337,6 +362,9 @@ export const BlogSection: React.FC = () => {
                     <img
                       src={selectedArticle.coverImage}
                       alt={selectedArticle.coverAlt}
+                      width={800}
+                      height={600}
+                      decoding="async"
                       referrerPolicy="no-referrer"
                       onError={() => handleImageError(`modal-${selectedArticle.id}`)}
                       className="w-full aspect-[4/3] object-cover"
@@ -374,12 +402,12 @@ export const BlogSection: React.FC = () => {
                 <div className="space-y-9">
                   {selectedArticle.sections.map((section, idx) => (
                     <section key={idx} className="space-y-4">
-                      <h2
+                      <h3
                         className="font-display font-extrabold text-xl sm:text-2xl text-[#1A1615] tracking-tight leading-snug"
                         style={{ textWrap: 'balance' }}
                       >
                         {section.heading}
-                      </h2>
+                      </h3>
 
                       <div className="space-y-4 text-[15px] sm:text-base text-[#302A28] leading-[1.75]">
                         {section.paragraphs.map((paragraph, pIdx) => (
@@ -416,10 +444,10 @@ export const BlogSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => {
-                          setSelectedArticle(null);
+                          setActiveArticleSlug(null);
                           setIsCustomBuilderOpen(true);
                         }}
-                        className="text-xs font-bold text-[#1A1615] hover:text-[#E93B81] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="text-xs font-bold text-[#1A1615] hover:text-[#E93B81] inline-flex items-center gap-1 whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
                       >
                         <span>Or design your own</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -428,18 +456,23 @@ export const BlogSection: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {recommendedProducts.map((product) => (
-                        <button
+                        <a
                           key={product.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedArticle(null);
+                          href={`/cakes/${product.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            setActiveArticleSlug(null);
                             setSelectedProductForModal(product);
                           }}
-                          className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#E93B81] text-left transition-colors cursor-pointer group"
+                          className="flex items-center gap-3.5 p-3 rounded-2xl bg-white border border-[#EAE4DC] hover:border-[#E93B81] text-left transition-colors cursor-pointer group min-h-[72px]"
                         >
                           <img
                             src={product.image}
-                            alt={product.name}
+                            alt={`${product.name} - ${product.defaultFlavour}`}
+                            width={64}
+                            height={64}
+                            loading="lazy"
+                            decoding="async"
                             referrerPolicy="no-referrer"
                             className="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#F1ECE4]"
                           />
@@ -455,7 +488,7 @@ export const BlogSection: React.FC = () => {
                             </p>
                           </div>
                           <ArrowRight className="w-4 h-4 text-[#7A7269] group-hover:text-[#E93B81] shrink-0 mr-1" />
-                        </button>
+                        </a>
                       ))}
                     </div>
                   </div>
@@ -466,7 +499,7 @@ export const BlogSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openArticleByOffset(-1)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#EAE4DC] bg-white hover:border-[#1A1615] text-xs font-bold text-[#1A1615] transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full border border-[#EAE4DC] bg-white hover:border-[#1A1615] text-xs font-bold text-[#1A1615] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Previous Essay</span>
@@ -474,13 +507,13 @@ export const BlogSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => openArticleByOffset(1)}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1A1615] hover:bg-[#E93B81] text-white text-xs font-bold transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#1A1615] hover:bg-[#E93B81] text-white text-xs font-bold transition-colors cursor-pointer"
                   >
                     <span>Next Essay</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </div>

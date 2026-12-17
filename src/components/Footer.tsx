@@ -11,7 +11,8 @@ export const Footer: React.FC = () => {
     setCurrency, 
     setActiveFilterCategory, 
     setIsCustomBuilderOpen,
-    setIsBirthdayModalOpen 
+    setIsBirthdayModalOpen,
+    setIsNotFound
   } = useStore();
 
   const [newsletterEmail, setNewsletterEmail] = useState('');
@@ -25,13 +26,23 @@ export const Footer: React.FC = () => {
   };
 
   const handleNavClick = (category: string) => {
+    setIsNotFound(false);
     if (category === 'custom') {
       setIsCustomBuilderOpen(true);
       return;
     }
     setActiveFilterCategory(category as any);
-    const el = document.getElementById('shop-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      const el = document.getElementById('shop-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
+  };
+
+  const handleSectionScroll = (sectionId: string) => {
+    setIsNotFound(false);
+    setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    }, 60);
   };
 
   return (
@@ -44,9 +55,9 @@ export const Footer: React.FC = () => {
             <span className="font-editorial italic text-[#E93B81] text-lg block">
               The sweet society
             </span>
-            <h3 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight leading-none text-white">
+            <h2 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight leading-none text-white">
               NEVER MISS A LIMITED DROP.
-            </h3>
+            </h2>
             <p className="text-xs sm:text-sm text-neutral-400 max-w-md">
               Be the first to unlock secret weekend menu drops, seasonal dessert boxes, and exclusive 15% birthday codes.
             </p>
@@ -64,18 +75,19 @@ export const Footer: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
+              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="email"
                   required
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="Enter your personal email"
-                  className="flex-1 px-4 py-3 rounded-full bg-neutral-900 border border-neutral-700 text-xs font-semibold text-white focus:outline-none focus:border-[#E93B81]"
+                  aria-label="Email address for newsletter"
+                  className="flex-1 px-4 py-3 min-h-[44px] rounded-full bg-neutral-900 border border-neutral-700 text-base sm:text-xs font-semibold text-white focus:outline-none focus:border-[#E93B81]"
                 />
                 <button
                   type="submit"
-                  className="px-6 py-3 bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex-shrink-0 flex items-center gap-1.5"
+                  className="px-6 py-3 min-h-[44px] bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex-shrink-0 flex items-center justify-center gap-1.5"
                 >
                   <span>Join Club</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -90,33 +102,33 @@ export const Footer: React.FC = () => {
           
           {/* Col 1: Shop */}
           <div className="space-y-3">
-            <h4 className="font-display font-bold uppercase tracking-wider text-white text-sm">
+            <h3 className="font-display font-bold uppercase tracking-wider text-white text-sm">
               SHOP PATISSERIE
-            </h4>
-            <ul className="space-y-2 text-neutral-400">
+            </h3>
+            <ul className="space-y-2.5 text-neutral-400">
               <li>
-                <button onClick={() => handleNavClick('all')} className="hover:text-white transition-colors cursor-pointer">
+                <button onClick={() => handleNavClick('all')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
                   All Cake Creations
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('bento')} className="hover:text-white transition-colors cursor-pointer">
+                <button onClick={() => handleNavClick('bento')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
                   Viral Bento Cakes
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('custom')} className="hover:text-white transition-colors text-[#E93B81] font-bold cursor-pointer">
-                  ✨ Custom Cake Studio
+                <button onClick={() => handleNavClick('custom')} className="hover:text-white transition-colors text-[#E93B81] font-bold cursor-pointer py-0.5 text-left">
+                  Custom Cake Studio
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('limited-drop')} className="hover:text-white transition-colors cursor-pointer">
+                <button onClick={() => handleNavClick('limited-drop')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
                   Midnight Limited Drops
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('gifting')} className="hover:text-white transition-colors cursor-pointer">
-                  Gift Boxes & Hampers
+                <button onClick={() => handleNavClick('gifting')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
+                  Gift Boxes &amp; Hampers
                 </button>
               </li>
             </ul>
@@ -124,33 +136,33 @@ export const Footer: React.FC = () => {
 
           {/* Col 2: Occasions */}
           <div className="space-y-3">
-            <h4 className="font-display font-bold uppercase tracking-wider text-white text-sm">
+            <h3 className="font-display font-bold uppercase tracking-wider text-white text-sm">
               OCCASIONS
-            </h4>
-            <ul className="space-y-2 text-neutral-400">
+            </h3>
+            <ul className="space-y-2.5 text-neutral-400">
               <li>
-                <button onClick={() => handleNavClick('birthday')} className="hover:text-white transition-colors cursor-pointer">
+                <button onClick={() => handleNavClick('birthday')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
                   Birthday Drops
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('all')} className="hover:text-white transition-colors cursor-pointer">
-                  Anniversaries & Romance
+                <button onClick={() => handleNavClick('celebration')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
+                  Anniversaries &amp; Milestones
                 </button>
               </li>
               <li>
-                <button onClick={() => setIsBirthdayModalOpen(true)} className="hover:text-[#E93B81] transition-colors cursor-pointer">
-                  🎂 Birthday Reminders Tool
+                <button onClick={() => setIsBirthdayModalOpen(true)} className="hover:text-[#E93B81] transition-colors cursor-pointer py-0.5 text-left">
+                  Birthday Reminders Tool
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('all')} className="hover:text-white transition-colors cursor-pointer">
-                  Friendship & Meme Cakes
+                <button onClick={() => handleNavClick('bento')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
+                  Friendship &amp; Meme Cakes
                 </button>
               </li>
               <li>
-                <button onClick={() => handleNavClick('all')} className="hover:text-white transition-colors cursor-pointer">
-                  Weddings & Multi-Tiers
+                <button onClick={() => handleNavClick('brownies')} className="hover:text-white transition-colors cursor-pointer py-0.5 text-left">
+                  Fudge Brownie Boxes
                 </button>
               </li>
             </ul>
@@ -158,33 +170,50 @@ export const Footer: React.FC = () => {
 
           {/* Col 3: Experience */}
           <div className="space-y-3">
-            <h4 className="font-display font-bold uppercase tracking-wider text-white text-sm">
+            <h3 className="font-display font-bold uppercase tracking-wider text-white text-sm">
               EXPERIENCE
-            </h4>
-            <ul className="space-y-2 text-neutral-400">
+            </h3>
+            <ul className="space-y-2.5 text-neutral-400">
               <li>
                 <button
-                  onClick={() => {
-                    const el = document.getElementById('blog-section');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className="hover:text-white transition-colors cursor-pointer text-left"
+                  onClick={() => handleSectionScroll('blog-section')}
+                  className="hover:text-white transition-colors cursor-pointer text-left py-0.5"
                 >
                   The Crumb Journal (Blog)
                 </button>
               </li>
-              <li><span className="hover:text-white cursor-pointer">Cake Care & Temperature Guide</span></li>
-              <li><span className="hover:text-white cursor-pointer">Chilled Van Delivery Zones</span></li>
-              <li><span className="hover:text-white cursor-pointer">Allergens & 100% Eggless Menu</span></li>
-              <li><span className="hover:text-white cursor-pointer">Customer Photo Dumps</span></li>
+              <li>
+                <button
+                  onClick={() => handleSectionScroll('faq-section')}
+                  className="hover:text-white transition-colors cursor-pointer text-left py-0.5"
+                >
+                  Cake Care &amp; Storage FAQ
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleSectionScroll('about-section')}
+                  className="hover:text-white transition-colors cursor-pointer text-left py-0.5"
+                >
+                  Our Zero-Fondant Story
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => handleSectionScroll('faq-section')}
+                  className="hover:text-white transition-colors cursor-pointer text-left py-0.5"
+                >
+                  100% Eggless &amp; Allergens
+                </button>
+              </li>
             </ul>
           </div>
 
           {/* Col 4: Global Hub */}
           <div className="space-y-3">
-            <h4 className="font-display font-bold uppercase tracking-wider text-white text-sm">
+            <h3 className="font-display font-bold uppercase tracking-wider text-white text-sm">
               GLOBAL HUBS
-            </h4>
+            </h3>
             <p className="text-neutral-400">
               Current kitchen: <strong>{selectedCountry.cities.slice(0, 3).join(', ')}</strong>
             </p>
@@ -201,7 +230,7 @@ export const Footer: React.FC = () => {
                     setCurrency(CURRENCIES[country.currency]);
                   }
                 }}
-                className="w-full bg-neutral-900 border border-neutral-700 text-white rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#E93B81]"
+                className="w-full bg-neutral-900 border border-neutral-700 text-white rounded-xl px-3 py-2 text-base sm:text-xs font-semibold focus:outline-none focus:border-[#E93B81]"
               >
                 {SUPPORTED_COUNTRIES.map(c => (
                   <option key={c.code} value={c.code}>

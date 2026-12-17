@@ -162,7 +162,7 @@ export const CustomCakeBuilder: React.FC = () => {
     addToCart({
       productId: 'custom-creation',
       name: `Custom ${selectedStyle.name} Cake (${selectedSize.name})`,
-      image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=80&w=800&auto=format&fit=crop',
+      image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=640&h=640&auto=format&fit=crop&fm=webp',
       size: selectedSize.name,
       flavour: selectedFlavour.name,
       message: customMessage,
@@ -177,8 +177,8 @@ export const CustomCakeBuilder: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-      <div className="bg-[#FAF8F5] w-full max-w-5xl rounded-3xl shadow-2xl border border-[#EAE4DC] flex flex-col max-h-[92vh] overflow-hidden my-auto animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
+      <div className="bg-[#FAF8F5] w-full max-w-5xl rounded-none sm:rounded-3xl shadow-2xl border border-[#EAE4DC] flex flex-col h-full sm:h-auto sm:max-h-[92vh] overflow-hidden my-auto animate-in zoom-in-95 duration-200">
         
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-[#EAE4DC] flex items-center justify-between bg-white">
@@ -210,7 +210,8 @@ export const CustomCakeBuilder: React.FC = () => {
             </div>
             <button
               onClick={() => setIsCustomBuilderOpen(false)}
-              className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500 transition-colors"
+              aria-label="Close Custom Cake Studio"
+              className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-100 text-neutral-500 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -245,19 +246,19 @@ export const CustomCakeBuilder: React.FC = () => {
             </div>
 
             {/* Interactive Visual Cake Preview Graphic */}
-            <div className="relative w-64 h-64 sm:w-72 sm:h-72 my-4 flex items-center justify-center">
+            <div className="relative w-56 h-56 sm:w-72 sm:h-72 my-3 sm:my-4 flex items-center justify-center shrink-0">
               
               {/* Outer Cake Plate */}
               <div className="absolute inset-0 rounded-full bg-white shadow-2xl border-4 border-[#EAE4DC]/80 flex items-center justify-center">
                 
                 {/* Outer Piping Frill Border */}
                 <div 
-                  className="w-56 h-56 sm:w-64 sm:h-64 rounded-full border-8 border-dashed flex items-center justify-center transition-colors duration-300 shadow-inner"
+                  className="w-48 h-48 sm:w-64 sm:h-64 rounded-full border-8 border-dashed flex items-center justify-center transition-colors duration-300 shadow-inner"
                   style={{ borderColor: pipingColor.hex }}
                 >
                   {/* Cake Base Surface */}
                   <div 
-                    className="w-44 h-44 sm:w-52 sm:h-52 rounded-full shadow-lg flex flex-col items-center justify-center p-4 text-center transition-colors duration-300 relative overflow-hidden"
+                    className="w-40 h-40 sm:w-52 sm:h-52 rounded-full shadow-lg flex flex-col items-center justify-center p-4 text-center transition-colors duration-300 relative overflow-hidden"
                     style={{ backgroundColor: baseColor.hex }}
                   >
                     {/* Subtle Sheen / Shadow */}
@@ -518,7 +519,7 @@ export const CustomCakeBuilder: React.FC = () => {
                     value={customMessage}
                     onChange={(e) => setCustomMessage(e.target.value)}
                     placeholder="e.g. happy birthday loser, 25 & fine, lover girl"
-                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white font-semibold text-sm focus:outline-none focus:border-[#E93B81] shadow-inner"
+                    className="w-full px-4 py-3 rounded-xl border border-neutral-300 bg-white font-semibold text-base sm:text-sm focus:outline-none focus:border-[#E93B81] shadow-inner"
                   />
                   <div className="flex items-center justify-between mt-1 text-[11px] text-neutral-400">
                     <span>Preset inspo: "certified lover girl", "no thoughts head empty", "25 & crying"</span>
@@ -610,7 +611,7 @@ export const CustomCakeBuilder: React.FC = () => {
                         type="text"
                         value={pincode}
                         onChange={(e) => setPincode(e.target.value)}
-                        className="flex-1 px-4 py-2.5 rounded-xl border border-neutral-300 text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                        className="flex-1 px-4 py-2.5 rounded-xl border border-neutral-300 text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                       />
                       <span className="px-3 py-2 bg-emerald-50 text-emerald-700 text-xs font-bold rounded-xl flex items-center gap-1 border border-emerald-200">
                         <Check className="w-3.5 h-3.5" /> Chilled Transit Available
@@ -626,7 +627,7 @@ export const CustomCakeBuilder: React.FC = () => {
                       type="date"
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                      className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                     />
                   </div>
 
@@ -637,7 +638,7 @@ export const CustomCakeBuilder: React.FC = () => {
                     <select
                       value={deliveryTime}
                       onChange={(e) => setDeliveryTime(e.target.value)}
-                      className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-sm font-semibold focus:outline-none focus:border-[#E93B81] bg-white"
+                      className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81] bg-white"
                     >
                       <option>10:00 AM - 1:00 PM (Morning Slot)</option>
                       <option>1:00 PM - 4:00 PM (Afternoon Slot)</option>
@@ -696,16 +697,16 @@ export const CustomCakeBuilder: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-4 bg-[#FAF0F4] rounded-2xl border border-[#F7D8E3] flex items-center justify-between">
+                <div className="p-4 sm:p-5 bg-[#FAF0F4] rounded-2xl border border-[#F7D8E3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <span className="text-xs font-bold text-neutral-600 uppercase">Ready To Bake:</span>
-                    <p className="font-display font-black text-2xl text-[#E93B81]">
+                    <p className="font-display font-black text-2xl text-[#E93B81] tabular-nums">
                       {formatPrice(calculatedPriceINR, currency)}
                     </p>
                   </div>
                   <button
                     onClick={handleFinishAndAddToCart}
-                    className="px-6 py-3.5 bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full font-black text-xs uppercase tracking-wider shadow-lg shadow-[#E93B81]/30 transition-all cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3.5 min-h-[48px] bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full font-black text-xs uppercase tracking-wider shadow-lg shadow-[#E93B81]/30 transition-all cursor-pointer"
                   >
                     Add Custom Cake To Cart
                   </button>
@@ -718,7 +719,7 @@ export const CustomCakeBuilder: React.FC = () => {
               {currentStep > 1 ? (
                 <button
                   onClick={() => setCurrentStep(prev => prev - 1)}
-                  className="px-4 py-2 border border-neutral-300 rounded-full text-xs font-bold uppercase tracking-wider text-neutral-700 hover:bg-neutral-100 transition-colors flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2.5 min-h-[44px] border border-neutral-300 rounded-full text-xs font-bold uppercase tracking-wider text-neutral-700 hover:bg-neutral-100 transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back</span>
@@ -730,7 +731,7 @@ export const CustomCakeBuilder: React.FC = () => {
               {currentStep < 7 ? (
                 <button
                   onClick={() => setCurrentStep(prev => prev + 1)}
-                  className="px-6 py-2.5 bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  className="px-6 py-2.5 min-h-[44px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-full text-xs font-extrabold uppercase tracking-wider transition-colors flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
                   <span>Next Step</span>
                   <ArrowRight className="w-3.5 h-3.5" />

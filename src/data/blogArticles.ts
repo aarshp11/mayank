@@ -1,7 +1,7 @@
 import { BlogArticle } from '../types';
-import whyCrumbClubImg from '../assets/images/blog_why_crumb_club_1796894196573.jpg';
-import cakesBringJoyImg from '../assets/images/blog_cakes_bring_joy_1796894197294.jpg';
-import whichCakeBestImg from '../assets/images/blog_which_cake_best_1796894197755.jpg';
+import whyCrumbClubImg from '../assets/images/why-choose-crumb-club-lambeth-piping.webp';
+import cakesBringJoyImg from '../assets/images/how-cakes-bring-joy-celebration-table.webp';
+import whichCakeBestImg from '../assets/images/which-cake-is-best-tasting-flight.webp';
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
@@ -25,17 +25,17 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sections: [
       {
-        heading: 'The Uncomfortable Truth About Most Celebration Cakes',
+        heading: 'Why Should You Choose Crumb Club Over Traditional Bakeries?',
         paragraphs: [
+          'Choose Crumb Club if you want a celebration cake that tastes as remarkable as it photographs—crafted with 100% eggless sponges, real cultured dairy butter, and zero artificial fondant or palm-oil shortening. Traditional bakeries optimize for multi-day shelf stability, leaving you with dry sponge and waxy sugar paste.',
           'Think back to the last wedding or milestone birthday where the centerpiece cake looked architectural from across the room—smooth as porcelain, stacked four tiers high, gleaming under flash photography—only for half the slices to remain untouched on paper plates thirty minutes later. That quiet disappointment is the exact reason Crumb Club exists.',
-          'Traditional celebration bakeries spent years optimizing for shelf stability and structural rigidity rather than flavor. To survive three days in a warehouse or an unrefrigerated van, sponges were baked dense and dry, then sealed under quarter-inch blankets of commercial fondant and vegetable shortening frosting that leaves a waxy film on the roof of your mouth.',
           'When we opened our first studio kitchen, we wrote a single rule on the prep wall: if a decorative detail cannot be eaten with genuine pleasure, it does not go on the cake. Beauty at Crumb Club starts inside the batter and finishes at the tip of a piping bag.'
         ]
       },
       {
-        heading: 'Real Butter, Single-Origin Cacao, and Zero Shortcuts',
+        heading: 'What Ingredients Go Into Every Zero-Fondant Crumb Club Cake?',
         paragraphs: [
-          'Every component in our pantry has a provenance we can name. Our dark chocolate layers—most famously the Cherry Bomb and Midnight Blackout Lambeth—are built on 70% Valrhona cacao, Dutch-processed black onyx cocoa, and whole-bean Madagascar vanilla steeped directly into warm cream rather than poured from synthetic extract bottles.',
+          'Every Crumb Club cake is made with 70% Valrhona dark cacao, Dutch-processed black onyx cocoa, real grass-fed butter, Italian Luxardo cherries, and whole Madagascar vanilla pods steeped directly into fresh cream—never synthetic extracts or vegetable shortening.',
           'Where conventional bakeries rely on palm-oil margarine so buttercream holds its shape in warm rooms, we whip real cultured dairy butter with cooked Swiss meringue or silky mascarpone chantilly. It requires stricter temperature discipline, which is why our kitchens run chilled prep tables and our couriers drive temperature-controlled vans. When that cake hits your table and rests for fifteen minutes, the frosting melts on your tongue like cold velvet rather than clinging to your fork.'
         ],
         callout: {
@@ -44,10 +44,10 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         }
       },
       {
-        heading: '100% Eggless Craft Without the Heavy Crumb',
+        heading: 'Are Crumb Club Cakes 100% Eggless Without Losing Sponge Lightness?',
         paragraphs: [
-          'One of the hardest problems in classical patisserie is baking an eggless chiffon or chocolate sponge that still rises with featherlight elasticity. Too many eggless recipes compensate with extra baking soda and condensed milk, yielding a gummy, overly sweet crumb that sinks in the middle.',
-          'Our R&D pastry team spent fourteen months calibrating plant-protein aeration, organic yogurt acidity, and slow-whipped sugar emulsions. The result is an eggless sponge with open, tender pockets that drink up espresso soaks, Luxardo cherry reductions, and rosewater syrups cleanly—meaning vegetarian and non-vegetarian guests alike ask where the cake came from before asking how it was made.'
+          'Yes—all Crumb Club signature cakes and Korean bento cakes are 100% eggless, using calibrated plant-protein aeration and organic yogurt emulsions to achieve a featherlight, elastic crumb without condensed milk heaviness.',
+          'Our R&D pastry team spent fourteen months perfecting how our eggless sponges drink up espresso soaks, Luxardo cherry reductions, and rosewater syrups cleanly—meaning vegetarian and non-vegetarian guests alike ask where the cake came from before asking how it was made.'
         ]
       },
       {
@@ -88,17 +88,17 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sections: [
       {
-        heading: 'The Only Dessert That Stops the Room',
+        heading: 'How Do Cakes Bring Joy to Everyday Celebrations?',
         paragraphs: [
-          'Order four individual tarts at a restaurant and everyone stays inside their own conversation, fork dipping politely into their own porcelain plate. Carry a whole cake through a doorway with three twisted candles flickering on top, and the acoustics of the entire room shift within two seconds.',
-          'Chairs scrape backward. Side conversations pause mid-sentence. Even the most distracted friend at the end of the table looks up. Anthropologists have long observed that shared ceremonial foods act as social punctuation marks—they draw a visible border around a moment and announce: this hour is different from the rest of the week.',
+          'Cakes bring joy because they turn an ordinary evening into a shared ceremonial pause—requiring everyone in the room to gather around a single table, light candles, and divide one treat together. Unlike individual plated desserts, a whole cake signals collective presence and intentional care.',
+          'Carry a whole cake through a doorway with three twisted candles flickering on top, and the acoustics of the entire room shift within two seconds. Chairs scrape backward, side conversations pause mid-sentence, and even the most distracted friend at the end of the table looks up.',
           'In an era where so much of our social life happens through small glowing rectangles and asynchronous voice notes, a cake insists on physical presence. Someone had to choose the flavor, think of the message on top, carry the box carefully across traffic, and light the matches.'
         ]
       },
       {
-        heading: 'Sensory Memory: Why Frosting Feels Like Time Travel',
+        heading: 'Why Does Cake Trigger Stronger Emotional Memories Than Other Sweets?',
         paragraphs: [
-          'Neuroscience offers a surprisingly tender explanation for why cake hits harder emotionally than almost any other sweet. Olfaction—our sense of smell—connects directly to the amygdala and hippocampus, the brain’s twin hubs for emotion and autobiographical memory.',
+          'Cake triggers deep emotional joy because scent connects directly to the brain’s amygdala and hippocampus, tying the aroma of browned butter, vanilla, and extinguished candle smoke to lifelong memories of belonging and celebration.',
           'Before you even take a bite, the warm scent of browned butter, caramelized sugar, toasted cocoa, and extinguished beeswax candle smoke triggers decades of stored warmth. Your brain files that sensory cocktail alongside laughter around kitchen islands, childhood living rooms, and late-night apartment floors where nobody owned enough matching chairs yet.',
           'That is why tasting real vanilla bean chantilly or rich chocolate fudge immediately relaxes people. It is not just glucose delivering a fleeting mood lift; it is a physical cue of safety, belonging, and being remembered.'
         ],
@@ -147,14 +147,14 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     ],
     sections: [
       {
-        heading: 'Why "Best" Is Really a Question of Balance',
+        heading: 'Which Cake Is Best Overall? Why Balance Beats Pure Sweetness',
         paragraphs: [
-          'Whenever customers message our concierge asking for "the single best cake on the menu," our pastry chefs smile because there is no universal champion—only the right pairing of texture, sweetness, and temperature for the room you are walking into.',
+          'The best cake depends on your crowd and occasion: Cherry Bomb leads for dark chocolate lovers, Biscoff Lotus Meltdown wins mixed-group parties, and Strawberry Cloud Chiffon is ideal for light daytime celebrations. Great cakes balance crumb moisture, fat richness, and bright acidity so every bite stays exciting.',
           'In fine pastry tasting, we judge a slice on four axes: crumb moisture, fat richness, flavor brightness (acidity or bitterness), and finish. A cake that is all sweet frosting and sweet sponge fatigues your palate by bite three. The truly unforgettable cakes build tension—bitter cacao against sour cherry, toasted caramel against flaky Maldon salt, airy cream against bright berries.'
         ]
       },
       {
-        heading: 'The Undisputed Icon for Chocolate Purists: Cherry Bomb',
+        heading: 'What Is the Best Cake for Dark Chocolate Purists?',
         paragraphs: [
           'If your group speaks fluent dark chocolate, the Cherry Bomb wears the crown without debate. Rather than drowning a sweet sponge in sugary milk-chocolate icing, we layer 70% Valrhona dark chocolate sponge with tart Italian Luxardo cherry reduction and velvet cacao ganache.',
           'Why does it win so consistently? Because the natural acidity of dark cherries slices straight through the dense cocoa butter, waking up your palate on every forkful. You taste deep roasted chocolate notes first, followed by juicy tart fruit, finishing clean without syrupy heaviness. Pair it with espresso, cold brew, or late-night birthday energy.'
@@ -165,31 +165,31 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         }
       },
       {
-        heading: 'The Diplomatic Crowd-Pleaser: Biscoff Lotus Meltdown',
+        heading: 'Which Cake Flavor Pleases Every Guest at a Party?',
         paragraphs: [
-          'Every party has a silent divide: half the table wants rich chocolate, and the other half claims chocolate is "too heavy" after dinner. Enter spiced speculoos.',
-          'Our Biscoff Lotus Meltdown sits directly in the golden center of that Venn diagram. Warm cinnamon-spiced brown sugar sponge meets whipped fleur de sel caramel cream, rippled with crushed caramelized Lotus biscuits for crunch. It delivers cozy depth without bitterness and creamy sweetness without feeling childish. In office parties and mixed-age family dinners, this is consistently the platter scraped clean first.'
+          'Biscoff Lotus Meltdown is the most reliable crowd-pleaser for mixed-age dinners and office parties because spiced speculoos caramel bridges chocolate lovers and vanilla traditionalists.',
+          'Warm cinnamon-spiced brown sugar sponge meets whipped fleur de sel caramel cream, rippled with crushed caramelized Lotus biscuits for crunch. It delivers cozy depth without bitterness and creamy sweetness without feeling childish.'
         ]
       },
       {
-        heading: 'The Featherlight Champion: Strawberry Cloud Chiffon',
+        heading: 'What Is the Best Light or Fruit-Forward Cake?',
         paragraphs: [
-          'For daytime brunches, baby showers, summer afternoons, or anyone who insists they "don’t really have a sweet tooth," heavy buttercream is the wrong answer. What you want is Japanese-influenced chiffon architecture.',
-          'Our Strawberry Cloud Chiffon—alongside our Certified Lover Girl Heart in Wild Strawberry & Cream—uses whipped, minimally sweetened dairy chantilly, subtle organic rosewater, and fresh sliced strawberries tucked between pillowy layers. It eats like cold silk and feels effortless after a big meal. If you are serving guests who usually pass on dessert, watch them finish the whole slice.'
+          'For daytime brunches, baby showers, summer afternoons, or anyone who insists they "don’t really have a sweet tooth," Japanese-influenced Strawberry Cloud Chiffon is the undisputed champion.',
+          'Our Strawberry Cloud Chiffon—alongside our Certified Lover Girl Heart in Wild Strawberry & Cream—uses whipped, minimally sweetened dairy chantilly, subtle organic rosewater, and fresh sliced strawberries tucked between pillowy layers. It eats like cold silk and feels effortless after a big meal.'
         ]
       },
       {
-        heading: 'For Adventurous Palates & Small Gatherings',
+        heading: 'Which Cake Works Best for Small Gatherings or Foodies?',
         paragraphs: [
           'Want to surprise food-obsessed friends who have tasted every classic flavor? Kyoto Matcha Pistachio Silk pairs grassy, umami-rich ceremonial Uji matcha with roasted Sicilian pistachio praline and 33% white chocolate—complex, earthy, and quietly luxurious.',
           'And if you are celebrating with just one or two people, do not size up into leftovers you will force yourself through all week. A 350g Korean-style Bento cake—like Happy Birthday Loser or Certified Slay—gives you the exact same artisan fillings in a freshly finished four-inch silhouette made to be finished in a single joyful sitting.'
         ]
       },
       {
-        heading: 'The Two-Minute Rule That Makes Any Cake Taste Twice as Good',
+        heading: 'How Long Should You Temper a Cake Before Slicing?',
         paragraphs: [
-          'Whichever cake you crown as your best, remember one chef secret before you lift the knife: temperature transforms flavor. Straight out of a 4°C refrigerator, pure dairy butter and cocoa butter sit firm, muting aroma compounds.',
-          'Take your buttercream or chocolate ganache cake out of the fridge 15 to 20 minutes before lighting the candles (keep whipped-cream fruit chiffons chilled until 5 minutes prior). That brief pause lets the ganache soften to fudge consistency and unlocks the full perfume of vanilla, roasted cacao, and cultured butter.'
+          'Take buttercream or chocolate ganache cakes out of the refrigerator 15 to 20 minutes before slicing so pure dairy butter and cocoa butter soften from firm cold to silky fudge texture (keep fresh whipped-cream fruit chiffons chilled until 5 minutes before serving).',
+          'That brief rest unlocks the full aroma of Madagascar vanilla, roasted cacao, and cultured butter—making every slice taste noticeably richer and smoother.'
         ]
       }
     ],

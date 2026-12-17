@@ -51,7 +51,12 @@ export const CakeDumpsReviews: React.FC = () => {
               >
                 <img
                   src={dump.image}
-                  alt={dump.cakeName}
+                  alt={`${dump.cakeName} shared by Crumb Club customer ${dump.userName}`}
+                  width={640}
+                  height={640}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
@@ -83,7 +88,12 @@ export const CakeDumpsReviews: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <img
                       src={dump.avatar}
-                      alt={dump.userName}
+                      alt={`${dump.userName} profile avatar`}
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
                       className="w-7 h-7 rounded-full object-cover border border-neutral-200"
                     />
                     <div>
@@ -101,12 +111,13 @@ export const CakeDumpsReviews: React.FC = () => {
 
                   <button
                     onClick={() => likeCakeDump(dump.id)}
-                    className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full transition-colors cursor-pointer ${
+                    aria-label={`Like ${dump.userName}'s photo`}
+                    className={`flex items-center gap-1 text-xs font-bold px-3 py-2 min-h-[40px] rounded-full transition-colors cursor-pointer ${
                       dump.hasLiked ? 'text-[#E93B81] bg-[#FAF0F4]' : 'text-neutral-500 hover:text-[#E93B81]'
                     }`}
                   >
                     <Heart className={`w-3.5 h-3.5 ${dump.hasLiked ? 'fill-current' : ''}`} />
-                    <span>{dump.likes}</span>
+                    <span className="tabular-nums">{dump.likes}</span>
                   </button>
                 </div>
               </div>
@@ -157,12 +168,17 @@ export const CakeDumpsReviews: React.FC = () => {
             <div className="relative aspect-square">
               <img
                 src={activePhotoModal.image}
-                alt={activePhotoModal.cakeName}
+                alt={`${activePhotoModal.cakeName} customer photo`}
+                width={640}
+                height={640}
+                decoding="async"
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
               <button
                 onClick={() => setActivePhotoModal(null)}
-                className="absolute top-4 right-4 bg-black/60 text-white rounded-full p-2 hover:bg-black"
+                aria-label="Close photo preview"
+                className="absolute top-4 right-4 bg-black/60 text-white rounded-full min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-black cursor-pointer"
               >
                 ✕
               </button>

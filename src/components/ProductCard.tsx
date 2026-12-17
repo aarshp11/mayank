@@ -58,9 +58,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       <div className="relative aspect-square overflow-hidden bg-neutral-100">
         <img
           src={product.image}
-          alt={product.name}
+          alt={`${product.name} - ${product.defaultFlavour} eggless cake`}
+          width={720}
+          height={720}
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
           loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
         />
 
         {/* Badges Container */}
@@ -86,7 +90,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             e.stopPropagation();
             toggleWishlist(product.id);
           }}
-          className={`absolute top-3 right-3 p-2 rounded-full backdrop-blur-md transition-all z-10 ${
+          aria-label={isFavorited ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
+          className={`absolute top-3 right-3 p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full backdrop-blur-md transition-all z-10 cursor-pointer ${
             isFavorited
               ? 'bg-[#E93B81] text-white'
               : 'bg-white/80 text-neutral-600 hover:text-[#E93B81] hover:bg-white'
@@ -151,7 +156,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
           <button
             onClick={handleQuickAdd}
-            className="px-3 py-2 bg-[#FAF0F4] hover:bg-[#E93B81] text-[#E93B81] hover:text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all duration-200 flex items-center gap-1 cursor-pointer"
+            className="px-3.5 py-2.5 min-h-[44px] bg-[#FAF0F4] hover:bg-[#E93B81] text-[#E93B81] hover:text-white rounded-xl text-xs font-extrabold uppercase tracking-wider transition-all duration-200 flex items-center gap-1 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add</span>

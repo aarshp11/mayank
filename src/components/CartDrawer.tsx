@@ -52,7 +52,8 @@ export const CartDrawer: React.FC = () => {
           </div>
           <button
             onClick={() => setIsCartOpen(false)}
-            className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500 transition-colors"
+            aria-label="Close shopping cart"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-100 text-neutral-500 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -94,7 +95,12 @@ export const CartDrawer: React.FC = () => {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-18 h-18 rounded-xl object-cover border border-neutral-100 flex-shrink-0"
+                      width={72}
+                      height={72}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-[72px] h-[72px] rounded-xl object-cover border border-neutral-100 flex-shrink-0"
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between">

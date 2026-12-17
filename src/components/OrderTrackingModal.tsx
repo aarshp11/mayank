@@ -67,8 +67,8 @@ export const OrderTrackingModal: React.FC = () => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-[#FAF8F5] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#EAE4DC] flex flex-col max-h-[92vh] my-auto animate-in zoom-in-95">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-6 overflow-y-auto">
+      <div className="bg-[#FAF8F5] rounded-none sm:rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#EAE4DC] flex flex-col h-full sm:h-auto sm:max-h-[92vh] my-auto animate-in zoom-in-95">
         
         {/* Header */}
         <div className="p-5 border-b border-[#EAE4DC] flex items-center justify-between bg-white">
@@ -87,7 +87,8 @@ export const OrderTrackingModal: React.FC = () => {
           </div>
           <button
             onClick={() => setIsTrackingOpen(false)}
-            className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500"
+            aria-label="Close order tracker"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-100 text-neutral-500 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -101,11 +102,11 @@ export const OrderTrackingModal: React.FC = () => {
               placeholder="Enter Order # (e.g. CC-94821)"
               value={searchOrderNumber}
               onChange={(e) => setSearchOrderNumber(e.target.value)}
-              className="flex-1 px-3.5 py-2 text-xs rounded-xl border border-neutral-300 bg-white font-semibold focus:outline-none focus:border-[#E93B81]"
+              className="flex-1 px-3.5 py-2.5 text-base sm:text-xs rounded-xl border border-neutral-300 bg-white font-semibold focus:outline-none focus:border-[#E93B81]"
             />
             <button
               type="submit"
-              className="px-4 py-2 bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-xl text-xs font-bold uppercase transition-colors"
+              className="px-4 py-2.5 min-h-[44px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-xl text-xs font-bold uppercase transition-colors cursor-pointer"
             >
               Track
             </button>

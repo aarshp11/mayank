@@ -27,7 +27,8 @@ export const ProductDetailModal: React.FC = () => {
     toggleWishlist,
     isInWishlist,
     setIsCartOpen,
-    setIsCheckoutOpen
+    setIsCheckoutOpen,
+    setActiveFilterCategory
   } = useStore();
 
   if (!selectedProductForModal) return null;
@@ -95,24 +96,33 @@ export const ProductDetailModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-      <div className="bg-[#FAF8F5] w-full max-w-4xl rounded-3xl shadow-2xl border border-[#EAE4DC] flex flex-col max-h-[92vh] overflow-hidden my-auto animate-in zoom-in-95">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 overflow-y-auto">
+      <div className="bg-[#FAF8F5] w-full max-w-4xl rounded-none sm:rounded-3xl shadow-2xl border border-[#EAE4DC] flex flex-col h-full sm:h-auto sm:max-h-[92vh] overflow-hidden my-auto animate-in zoom-in-95">
         
         {/* Modal Header */}
         <div className="p-4 border-b border-[#EAE4DC] flex items-center justify-between bg-white">
-          <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 text-[10px] font-mono font-bold">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveFilterCategory(product.category);
+                setSelectedProductForModal(null);
+                setTimeout(() => document.getElementById('shop-section')?.scrollIntoView({ behavior: 'smooth' }), 80);
+              }}
+              className="px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-[#FAF0F4] hover:text-[#E93B81] text-neutral-800 text-[10px] font-mono font-bold transition-colors cursor-pointer shrink-0"
+            >
               {product.category.toUpperCase()}
-            </span>
+            </button>
             <span className="text-xs text-neutral-400">•</span>
-            <span className="text-xs text-neutral-600 font-medium">
+            <span className="text-xs text-neutral-600 font-medium truncate">
               Freshly baked to order
             </span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => toggleWishlist(product.id)}
-              className={`p-1.5 rounded-full border transition-colors ${
+              aria-label={isFavorited ? 'Remove from wishlist' : 'Add to wishlist'}
+              className={`p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border transition-colors cursor-pointer ${
                 isFavorited ? 'border-[#E93B81] text-[#E93B81] bg-[#FAF0F4]' : 'border-neutral-200 text-neutral-500'
               }`}
             >
@@ -120,7 +130,8 @@ export const ProductDetailModal: React.FC = () => {
             </button>
             <button
               onClick={() => setSelectedProductForModal(null)}
-              className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500"
+              aria-label="Close product details"
+              className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-100 text-neutral-500 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -131,13 +142,17 @@ export const ProductDetailModal: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 flex-1 overflow-y-auto">
           
           {/* Left Column: Gallery */}
-          <div className="lg:col-span-6 p-6 border-b lg:border-b-0 lg:border-r border-[#EAE4DC] flex flex-col justify-between">
+          <div className="lg:col-span-5 p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#EAE4DC] flex flex-col justify-between">
             <div className="space-y-4">
               {/* Main Active Image */}
               <div className="relative aspect-square rounded-3xl overflow-hidden bg-neutral-100 border border-[#EAE4DC] shadow-inner">
                 <img
                   src={selectedImage}
-                  alt={product.name}
+                  alt={`${product.name} - ${selectedFlavour}`}
+                  width={720}
+                  height={720}
+                  decoding="async"
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-3 left-3 flex flex-col gap-1">
@@ -156,11 +171,20 @@ export const ProductDetailModal: React.FC = () => {
                     <button
                       key={i}
                       onClick={() => setSelectedImage(imgUrl)}
-                      className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 ${
+                      className={`w-16 h-16 rounded-xl overflow-hidden border-2 transition-all flex-shrink-0 cursor-pointer ${
                         selectedImage === imgUrl ? 'border-[#E93B81] ring-2 ring-[#E93B81]/20' : 'border-transparent opacity-60 hover:opacity-100'
                       }`}
                     >
-                      <img src={imgUrl} alt={`Thumbnail ${i}`} className="w-full h-full object-cover" />
+                      <img
+                        src={imgUrl}
+                        alt={`${product.name} cake view ${i + 1}`}
+                        width={64}
+                        height={64}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
                     </button>
                   ))}
                 </div>
@@ -170,18 +194,18 @@ export const ProductDetailModal: React.FC = () => {
             {/* Quick Guarantees */}
             <div className="mt-6 pt-4 border-t border-neutral-200 grid grid-cols-2 gap-3 text-xs text-neutral-600">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>100% Real Dairy Butter</span>
               </div>
               <div className="flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#E93B81]" />
+                <Truck className="w-4 h-4 text-[#E93B81] shrink-0" />
                 <span>Chilled Delivery Fleet</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Customization Options & Details */}
-          <div className="lg:col-span-7 p-6 space-y-5">
+          <div className="lg:col-span-7 p-5 sm:p-6 space-y-5">
             
             {/* Title & Price */}
             <div>
@@ -272,7 +296,7 @@ export const ProductDetailModal: React.FC = () => {
                 onChange={(e) => setCakeMessage(e.target.value)}
                 maxLength={30}
                 placeholder="e.g. Happy Birthday Sasha!"
-                className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
               />
               <span className="text-[10px] text-neutral-400 block text-right">
                 {cakeMessage.length}/30 characters
@@ -295,11 +319,11 @@ export const ProductDetailModal: React.FC = () => {
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value)}
                   placeholder="Enter postal code"
-                  className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-neutral-200 focus:outline-none focus:border-[#E93B81]"
+                  className="flex-1 px-3 py-2 text-base sm:text-xs rounded-lg border border-neutral-200 focus:outline-none focus:border-[#E93B81]"
                 />
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-neutral-900 hover:bg-[#E93B81] text-white text-xs font-bold rounded-lg transition-colors"
+                  className="px-3 py-2 min-h-[40px] bg-neutral-900 hover:bg-[#E93B81] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
                 >
                   Verify
                 </button>
@@ -311,14 +335,14 @@ export const ProductDetailModal: React.FC = () => {
                 </p>
               )}
 
-              <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                 <div>
                   <label className="block text-[10px] uppercase font-bold text-neutral-400 mb-0.5">Date:</label>
                   <input
                     type="date"
                     value={deliveryDate}
                     onChange={(e) => setDeliveryDate(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-neutral-200 rounded-md bg-neutral-50"
+                    className="w-full px-2.5 py-2 text-base sm:text-xs border border-neutral-200 rounded-md bg-neutral-50"
                   />
                 </div>
                 <div>
@@ -326,7 +350,7 @@ export const ProductDetailModal: React.FC = () => {
                   <select
                     value={deliverySlot}
                     onChange={(e) => setDeliverySlot(e.target.value)}
-                    className="w-full px-2 py-1 text-xs border border-neutral-200 rounded-md bg-neutral-50"
+                    className="w-full px-2.5 py-2 text-base sm:text-xs border border-neutral-200 rounded-md bg-neutral-50"
                   >
                     <option>10:00 AM - 1:00 PM</option>
                     <option>1:00 PM - 4:00 PM</option>
@@ -337,11 +361,11 @@ export const ProductDetailModal: React.FC = () => {
               </div>
             </form>
 
-            {/* Action Buttons */}
-            <div className="flex gap-3 pt-2">
+            {/* Desktop Action Buttons */}
+            <div className="hidden sm:flex flex-row gap-3 pt-2">
               <button
                 onClick={handleAddToCart}
-                className="flex-1 py-3.5 bg-[#FAF0F4] hover:bg-[#E93B81] text-[#E93B81] hover:text-white rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3.5 min-h-[48px] bg-[#FAF0F4] hover:bg-[#E93B81] text-[#E93B81] hover:text-white rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Add To Cart</span>
@@ -349,7 +373,7 @@ export const ProductDetailModal: React.FC = () => {
 
               <button
                 onClick={handleBuyNow}
-                className="flex-1 py-3.5 bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                className="flex-1 py-3.5 min-h-[48px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-2xl font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Buy It Now</span>
               </button>
@@ -403,6 +427,24 @@ export const ProductDetailModal: React.FC = () => {
 
           </div>
 
+        </div>
+
+        {/* Sticky Mobile Action Bar */}
+        <div className="sm:hidden p-3.5 bg-white border-t border-[#EAE4DC] flex items-center gap-2.5 shrink-0">
+          <button
+            onClick={handleAddToCart}
+            className="flex-1 py-3 min-h-[46px] bg-[#FAF0F4] hover:bg-[#E93B81] text-[#E93B81] hover:text-white rounded-2xl font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <ShoppingBag className="w-4 h-4" />
+            <span>Add</span>
+          </button>
+
+          <button
+            onClick={handleBuyNow}
+            className="flex-[1.4] py-3 min-h-[46px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-2xl font-black text-xs uppercase tracking-wider transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>Buy · {formatPrice(product.priceINR, currency)}</span>
+          </button>
         </div>
 
       </div>

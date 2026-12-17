@@ -114,8 +114,8 @@ export const CheckoutModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-[#FAF8F5] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#EAE4DC] flex flex-col max-h-[92vh] my-auto animate-in zoom-in-95">
+    <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-0 sm:p-6 overflow-y-auto">
+      <div className="bg-[#FAF8F5] rounded-none sm:rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#EAE4DC] flex flex-col h-full sm:h-auto sm:max-h-[92vh] my-auto animate-in zoom-in-95">
         
         {/* Header */}
         <div className="p-5 border-b border-[#EAE4DC] flex items-center justify-between bg-white">
@@ -129,7 +129,8 @@ export const CheckoutModal: React.FC = () => {
           </div>
           <button
             onClick={() => setIsCheckoutOpen(false)}
-            className="p-1.5 rounded-full hover:bg-neutral-100 text-neutral-500"
+            aria-label="Close checkout"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-neutral-100 text-neutral-500 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -137,11 +138,11 @@ export const CheckoutModal: React.FC = () => {
 
         {/* Stepper Tabs */}
         {!confirmedOrder && (
-          <div className="bg-neutral-100 px-6 py-3 border-b border-neutral-200 flex items-center justify-between text-xs font-bold text-neutral-500">
-            <span className={step >= 1 ? 'text-[#E93B81]' : ''}>1. Recipient Details</span>
-            <span>→</span>
+          <div className="bg-neutral-100 px-4 sm:px-6 py-3 border-b border-neutral-200 flex items-center justify-between text-[11px] sm:text-xs font-bold text-neutral-500 gap-2 whitespace-nowrap">
+            <span className={step >= 1 ? 'text-[#E93B81]' : ''}>1. Details</span>
+            <span aria-hidden="true">→</span>
             <span className={step >= 2 ? 'text-[#E93B81]' : ''}>2. Delivery Slot</span>
-            <span>→</span>
+            <span aria-hidden="true">→</span>
             <span className={step >= 3 ? 'text-[#E93B81]' : ''}>3. Payment</span>
           </div>
         )}
@@ -219,7 +220,7 @@ export const CheckoutModal: React.FC = () => {
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                       />
                     </div>
                     <div>
@@ -231,7 +232,7 @@ export const CheckoutModal: React.FC = () => {
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                       />
                     </div>
                   </div>
@@ -245,7 +246,7 @@ export const CheckoutModal: React.FC = () => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                     />
                   </div>
 
@@ -258,11 +259,11 @@ export const CheckoutModal: React.FC = () => {
                       rows={2}
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">
                         City:
@@ -272,7 +273,7 @@ export const CheckoutModal: React.FC = () => {
                         required
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                       />
                     </div>
                     <div>
@@ -284,7 +285,7 @@ export const CheckoutModal: React.FC = () => {
                         required
                         value={pincode}
                         onChange={(e) => setPincode(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                       />
                     </div>
                   </div>
@@ -303,7 +304,7 @@ export const CheckoutModal: React.FC = () => {
                       required
                       value={deliveryDate}
                       onChange={(e) => setDeliveryDate(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-semibold focus:outline-none focus:border-[#E93B81]"
                     />
                   </div>
 
@@ -340,7 +341,7 @@ export const CheckoutModal: React.FC = () => {
                       type="text"
                       value={specialNotes}
                       onChange={(e) => setSpecialNotes(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-sm font-medium focus:outline-none focus:border-[#E93B81]"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 bg-white text-base sm:text-sm font-medium focus:outline-none focus:border-[#E93B81]"
                     />
                   </div>
                 </div>
@@ -404,7 +405,7 @@ export const CheckoutModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setStep(step - 1)}
-                    className="px-4 py-2 border border-neutral-300 rounded-full text-xs font-bold uppercase text-neutral-700 hover:bg-neutral-100 cursor-pointer"
+                    className="px-4 py-2.5 min-h-[44px] border border-neutral-300 rounded-full text-xs font-bold uppercase text-neutral-700 hover:bg-neutral-100 cursor-pointer"
                   >
                     Back
                   </button>
@@ -416,7 +417,7 @@ export const CheckoutModal: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setStep(step + 1)}
-                    className="px-6 py-2.5 bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-full text-xs font-black uppercase tracking-wider transition-colors cursor-pointer"
+                    className="px-6 py-3 min-h-[44px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-full text-xs font-black uppercase tracking-wider transition-colors cursor-pointer"
                   >
                     Continue
                   </button>
@@ -424,7 +425,7 @@ export const CheckoutModal: React.FC = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-8 py-3.5 bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#E93B81]/30 cursor-pointer"
+                    className="px-8 py-3.5 min-h-[48px] bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full font-black text-xs uppercase tracking-wider transition-all shadow-lg shadow-[#E93B81]/30 cursor-pointer"
                   >
                     {isSubmitting ? 'Securing Cake...' : `Pay ${formatPrice(totalINR, currency)} & Place Order`}
                   </button>

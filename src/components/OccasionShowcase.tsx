@@ -1,131 +1,125 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { OccasionType } from '../types';
 import { ArrowUpRight } from 'lucide-react';
+import biscoffCaramelImg from '../assets/images/biscoff-lotus-caramel-cake.webp';
+import loverHeartImg from '../assets/images/certified-lover-girl-heart-cake.webp';
+import bentoPastelImg from '../assets/images/pastel-korean-bento-cake.webp';
+import celebrationPearlImg from '../assets/images/pearl-celebration-lambeth-cake.webp';
+import fudgeBrownieImg from '../assets/images/sea-salt-fudge-brownie-stack.webp';
 
 interface OccasionCardData {
   id: OccasionType;
   title: string;
   tagline: string;
   image: string;
-  badge: string;
 }
 
 const OCCASIONS: OccasionCardData[] = [
   {
     id: 'birthday',
-    title: 'BIRTHDAY',
-    tagline: 'Another year. Another cake.',
-    image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
-    badge: 'MOST POPULAR',
+    title: 'Birthday',
+    tagline: 'Statement tiered & bento drops',
+    image: biscoffCaramelImg,
   },
   {
     id: 'anniversary',
-    title: 'ANNIVERSARY',
-    tagline: 'Still obsessed.',
-    image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
-    badge: 'ROMANCE',
+    title: 'Anniversary',
+    tagline: 'Heart Lambeth & berry chantilly',
+    image: loverHeartImg,
   },
   {
     id: 'friendship',
-    title: 'FRIENDSHIP',
-    tagline: 'For your favourite idiots.',
-    image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
-    badge: 'MEME & BENTO',
+    title: 'Friendship',
+    tagline: 'Mini 350g custom message bentos',
+    image: bentoPastelImg,
   },
   {
     id: 'graduation',
-    title: 'GRADUATION',
-    tagline: 'You actually did it.',
-    image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
-    badge: 'CELEBRATION',
+    title: 'Milestones',
+    tagline: 'Showstopper party sizes',
+    image: celebrationPearlImg,
   },
   {
     id: 'just-because',
-    title: 'JUST BECAUSE',
-    tagline: 'No occasion needed.',
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=600&h=720&auto=format&fit=crop&fm=webp',
-    badge: 'SOLO TREAT',
+    title: 'Everyday Treats',
+    tagline: 'Rich chocolate & brownie boxes',
+    image: fudgeBrownieImg,
   },
 ];
 
 export const OccasionShowcase: React.FC = () => {
-  const { setActiveFilterOccasion, setActiveFilterCategory, setActiveFilterMood } = useStore();
+  const { setActiveFilterOccasion, setActiveFilterCategory, setActiveFilterMood } =
+    useStore();
+  const [broken, setBroken] = useState<Record<string, boolean>>({});
 
   const handleOccasionClick = (occ: OccasionType) => {
     setActiveFilterOccasion(occ);
     setActiveFilterMood(null);
     setActiveFilterCategory('all');
-    const el = document.getElementById('shop-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('shop-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="occasions-section" className="py-16 sm:py-24 bg-[#FAF8F5] border-b border-[#EAE4DC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="mb-10 text-center max-w-2xl mx-auto">
-          <span className="px-3 py-1 rounded-full bg-neutral-200 text-neutral-800 text-xs font-black uppercase tracking-wider">
-            Curated Celebrations
-          </span>
-          <h2 className="font-display font-black text-3xl sm:text-5xl text-[#1A1615] tracking-tight uppercase mt-2">
-            SHOP BY OCCASION
+    <section
+      id="occasions-section"
+      className="py-16 sm:py-24 bg-[#FAF8F5] border-b border-[#EAE4DC]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        {/* Clean Section Header */}
+        <div className="max-w-2xl space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E93B81]">
+            Curated Collections
+          </p>
+          <h2
+            className="font-display font-black text-3xl sm:text-5xl text-[#1A1615] tracking-tight leading-[1.04]"
+            style={{ textWrap: 'balance' }}
+          >
+            Browse by Occasion
           </h2>
-          <p className="text-sm sm:text-base text-neutral-600 mt-1">
-            Because generic birthday sheet cakes belong in 2004.
+          <p className="text-sm sm:text-base text-neutral-600">
+            Tap an occasion to filter our catalogue for the ideal cake size and flavour profile.
           </p>
         </div>
 
         {/* Occasions Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
           {OCCASIONS.map((occ) => (
-            <div
+            <button
               key={occ.id}
+              type="button"
               onClick={() => handleOccasionClick(occ.id)}
-              className="group relative h-80 rounded-3xl overflow-hidden border border-[#EAE4DC] shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer"
+              className="group relative h-72 sm:h-80 rounded-3xl overflow-hidden border border-[#EAE4DC] bg-[#1A1615] hover:border-neutral-400 transition-all duration-300 cursor-pointer text-left"
             >
-              {/* Background Image with Dark Vignette */}
-              <img
-                src={occ.image}
-                alt={`${occ.title.toLowerCase()} celebration cake by Crumb Club`}
-                width={600}
-                height={720}
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-700 ease-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+              {!broken[occ.id] ? (
+                <img
+                  src={occ.image}
+                  alt={`${occ.title} cake collection by Crumb Club`}
+                  width={720}
+                  height={720}
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setBroken((prev) => ({ ...prev, [occ.id]: true }))}
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-[#2B221F] to-[#1A1615]" />
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
 
-              {/* Badge Top Left */}
-              <div className="absolute top-3 left-3">
-                <span className="px-2.5 py-1 bg-white/90 backdrop-blur-md text-[#1A1615] text-[10px] font-black uppercase tracking-wider rounded-full shadow-sm">
-                  {occ.badge}
-                </span>
-              </div>
-
-              {/* Arrow Icon Top Right */}
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center group-hover:bg-[#E93B81] group-hover:text-white transition-colors">
+              <div className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center group-hover:bg-[#E93B81] transition-colors">
                 <ArrowUpRight className="w-4 h-4" />
               </div>
 
-              {/* Bottom Copy */}
               <div className="absolute bottom-4 left-4 right-4">
-                <h3 className="font-display font-black text-xl text-white tracking-wide uppercase">
+                <h3 className="font-display font-bold text-xl text-white">
                   {occ.title}
                 </h3>
-                <p className="font-editorial italic text-sm text-neutral-200 mt-0.5">
-                  "{occ.tagline}"
-                </p>
-                <div className="mt-2 text-[11px] font-bold text-[#E93B81] uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity">
-                  Explore cakes →
-                </div>
+                <p className="text-xs text-neutral-300 mt-0.5">{occ.tagline}</p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
-
       </div>
     </section>
   );

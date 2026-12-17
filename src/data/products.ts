@@ -1,4 +1,13 @@
 import { Product } from '../types';
+import cherryBombImg from '../assets/images/cherry-bomb-dark-chocolate-cake.webp';
+import loverHeartImg from '../assets/images/certified-lover-girl-heart-cake.webp';
+import bentoPastelImg from '../assets/images/pastel-korean-bento-cake.webp';
+import biscoffCaramelImg from '../assets/images/biscoff-lotus-caramel-cake.webp';
+import celebrationPearlImg from '../assets/images/pearl-celebration-lambeth-cake.webp';
+import fudgeBrownieImg from '../assets/images/sea-salt-fudge-brownie-stack.webp';
+import whyCrumbClubImg from '../assets/images/why-choose-crumb-club-lambeth-piping.webp';
+import cakesBringJoyImg from '../assets/images/how-cakes-bring-joy-celebration-table.webp';
+import whichCakeBestImg from '../assets/images/which-cake-is-best-tasting-flight.webp';
 
 export const INITIAL_PRODUCTS: Product[] = [
   {
@@ -11,12 +20,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPriceINR: 1499,
     rating: 4.9,
     reviewsCount: 342,
-    image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: cherryBombImg,
+    gallery: [cherryBombImg, whyCrumbClubImg, whichCakeBestImg],
     category: 'new-drops',
     moods: ['dark-dramatic', 'chocolate-obsessed', 'main-character'],
     occasions: ['birthday', 'party-mode', 'just-because', 'anniversary'] as any,
@@ -44,11 +49,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPriceINR: 1699,
     rating: 5.0,
     reviewsCount: 428,
-    image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: loverHeartImg,
+    gallery: [loverHeartImg, cakesBringJoyImg],
     category: 'bestsellers',
     moods: ['romantic', 'cute-af', 'soft-girl'],
     occasions: ['anniversary', 'birthday', 'friendship', 'just-because'],
@@ -74,11 +76,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceINR: 699,
     rating: 4.8,
     reviewsCount: 612,
-    image: 'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1535141192574-5d4897c13136?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: bentoPastelImg,
+    gallery: [bentoPastelImg, biscoffCaramelImg],
     category: 'bento',
     moods: ['cute-af', 'main-character', 'party-mode'],
     occasions: ['birthday', 'friendship', 'just-because'],
@@ -106,11 +105,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPriceINR: 1550,
     rating: 4.9,
     reviewsCount: 198,
-    image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1565958011703-44f9829ba187?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: biscoffCaramelImg,
+    gallery: [biscoffCaramelImg, cherryBombImg],
     category: 'bestsellers',
     moods: ['chocolate-obsessed', 'party-mode'],
     occasions: ['birthday', 'celebration', 'corporate', 'just-because'] as any,
@@ -136,11 +132,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceINR: 1599,
     rating: 4.9,
     reviewsCount: 154,
-    image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: whyCrumbClubImg,
+    gallery: [whyCrumbClubImg, cherryBombImg],
     category: 'new-drops',
     moods: ['dark-dramatic', 'main-character'],
     occasions: ['birthday', 'anniversary', 'just-because'],
@@ -167,11 +160,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPriceINR: 1999,
     rating: 5.0,
     reviewsCount: 221,
-    image: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: celebrationPearlImg,
+    gallery: [celebrationPearlImg, loverHeartImg],
     category: 'celebration',
     moods: ['main-character', 'party-mode', 'cute-af'],
     occasions: ['birthday', 'graduation', 'friendship'],
@@ -197,11 +187,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceINR: 1350,
     rating: 4.8,
     reviewsCount: 182,
-    image: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-      'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: cakesBringJoyImg,
+    gallery: [cakesBringJoyImg, loverHeartImg],
     category: 'bestsellers',
     moods: ['soft-girl', 'romantic', 'cute-af'],
     occasions: ['anniversary', 'birthday', 'baby-shower', 'just-because'],
@@ -226,10 +213,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceINR: 1650,
     rating: 4.9,
     reviewsCount: 114,
-    image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1509440159596-0249088772ff?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: whichCakeBestImg,
+    gallery: [whichCakeBestImg, whyCrumbClubImg],
     category: 'celebration',
     moods: ['romantic', 'main-character'],
     occasions: ['anniversary', 'graduation', 'corporate'],
@@ -255,10 +240,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPriceINR: 2200,
     rating: 5.0,
     reviewsCount: 89,
-    image: 'https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1542826438-bd32f43d626f?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: cherryBombImg,
+    gallery: [cherryBombImg, whyCrumbClubImg],
     category: 'new-drops',
     moods: ['dark-dramatic', 'party-mode'],
     occasions: ['party-mode', 'birthday', 'just-because'] as any,
@@ -288,10 +271,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     originalPriceINR: 2899,
     rating: 5.0,
     reviewsCount: 167,
-    image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: loverHeartImg,
+    gallery: [loverHeartImg, bentoPastelImg],
     category: 'gifting',
     moods: ['romantic', 'cute-af', 'main-character'],
     occasions: ['birthday', 'anniversary', 'friendship', 'graduation'],
@@ -317,10 +298,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceINR: 799,
     rating: 4.9,
     reviewsCount: 450,
-    image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: fudgeBrownieImg,
+    gallery: [fudgeBrownieImg],
     category: 'brownies',
     moods: ['chocolate-obsessed', 'party-mode'],
     occasions: ['friendship', 'corporate', 'just-because'],
@@ -345,10 +324,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceINR: 749,
     rating: 4.9,
     reviewsCount: 289,
-    image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    gallery: [
-      'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=78&w=720&h=720&auto=format&fit=crop&fm=webp',
-    ],
+    image: celebrationPearlImg,
+    gallery: [celebrationPearlImg, bentoPastelImg],
     category: 'bento',
     moods: ['cute-af', 'main-character', 'party-mode'],
     occasions: ['graduation', 'friendship', 'just-because', 'birthday'],

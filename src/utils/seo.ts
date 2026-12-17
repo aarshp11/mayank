@@ -10,9 +10,9 @@ export interface PageSEOConfig {
 }
 
 export const DEFAULT_SEO: PageSEOConfig = {
-  title: 'Custom Birthday & Bento Cakes Online | Crumb Club',
+  title: 'Crumb Club – Artisan Eggless Cake & Bento Catalogue',
   description:
-    'Order 100% eggless custom cakes, Korean bento cakes & artisan birthday desserts online. Chilled 2-hour delivery with zero fondant from Crumb Club.',
+    'Explore Crumb Club’s 100% eggless custom cake, Korean bento, and signature celebration catalogue. Zero fondant. Enquire directly at aarshpt2@gmail.com.',
   path: '/',
   type: 'website',
 };

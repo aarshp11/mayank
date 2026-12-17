@@ -5,12 +5,9 @@ import {
   Check, 
   ArrowRight, 
   ArrowLeft, 
-  Upload, 
-  Calendar, 
-  Clock, 
-  MapPin,
-  HelpCircle,
-  Eye
+  Upload,
+  Eye,
+  Mail
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatPrice } from '../data/currencies';
@@ -103,12 +100,12 @@ const TOPPERS = [
 ];
 
 export const CustomCakeBuilder: React.FC = () => {
-  const { 
-    isCustomBuilderOpen, 
-    setIsCustomBuilderOpen, 
-    currency, 
-    addToCart, 
-    selectedCountry 
+  const {
+    isCustomBuilderOpen,
+    setIsCustomBuilderOpen,
+    currency,
+    openEnquiryModal,
+    selectedCountry
   } = useStore();
 
   const [currentStep, setCurrentStep] = useState(1);
@@ -143,7 +140,7 @@ export const CustomCakeBuilder: React.FC = () => {
     }
   };
 
-  const handleFinishAndAddToCart = () => {
+  const handleFinishAndEnquire = () => {
     const config: CustomCakeConfig = {
       size: selectedSize.name,
       flavour: selectedFlavour.name,
@@ -159,21 +156,33 @@ export const CustomCakeBuilder: React.FC = () => {
       calculatedPriceINR,
     };
 
-    addToCart({
-      productId: 'custom-creation',
-      name: `Custom ${selectedStyle.name} Cake (${selectedSize.name})`,
-      image: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?q=78&w=640&h=640&auto=format&fit=crop&fm=webp',
-      size: selectedSize.name,
-      flavour: selectedFlavour.name,
-      message: customMessage,
-      quantity: 1,
-      unitPriceINR: calculatedPriceINR,
-      isCustom: true,
-      customConfig: config,
-      selectedAddons: [],
-    });
+    const summaryNotes = [
+      `Custom Cake Studio Enquiry:`,
+      `- Size: ${config.size} (${selectedSize.serves})`,
+      `- Flavour: ${config.flavour}`,
+      `- Design Style: ${config.designStyle}`,
+      `- Palette: ${config.pipingColor} piping on ${config.baseColor} base`,
+      `- Piped Message: "${config.customMessage}"`,
+      `- Topper: ${config.topper}`,
+      config.referenceImageName ? `- Reference Photo: ${config.referenceImageName}` : '',
+      `- Target Date & Window: ${config.deliveryDate} (${config.deliveryTime})`,
+      `- Postal Code: ${config.pincode}`,
+      `- Estimated Reference Quote: ${formatPrice(calculatedPriceINR, currency)}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
 
     setIsCustomBuilderOpen(false);
+    openEnquiryModal({
+      subject: `Custom Cake Enquiry: ${selectedStyle.name} (${selectedSize.name})`,
+      itemName: `Custom ${selectedStyle.name} Cake`,
+      size: selectedSize.name,
+      flavour: selectedFlavour.name,
+      customMessage: config.customMessage,
+      estimatedPrice: formatPrice(calculatedPriceINR, currency),
+      notes: summaryNotes,
+      customConfig: config,
+    });
   };
 
   return (
@@ -699,16 +708,18 @@ export const CustomCakeBuilder: React.FC = () => {
 
                 <div className="p-4 sm:p-5 bg-[#FAF0F4] rounded-2xl border border-[#F7D8E3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <span className="text-xs font-bold text-neutral-600 uppercase">Ready To Bake:</span>
+                    <span className="text-xs font-bold text-neutral-600 uppercase">Estimated Quote:</span>
                     <p className="font-display font-black text-2xl text-[#E93B81] tabular-nums">
                       {formatPrice(calculatedPriceINR, currency)}
                     </p>
                   </div>
                   <button
-                    onClick={handleFinishAndAddToCart}
-                    className="w-full sm:w-auto px-6 py-3.5 min-h-[48px] bg-[#E93B81] hover:bg-[#d42d72] text-white rounded-full font-black text-xs uppercase tracking-wider shadow-lg shadow-[#E93B81]/30 transition-all cursor-pointer"
+                    type="button"
+                    onClick={handleFinishAndEnquire}
+                    className="w-full sm:w-auto px-6 py-3.5 min-h-[48px] bg-[#1A1615] hover:bg-[#E93B81] text-white rounded-full font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                   >
-                    Add Custom Cake To Cart
+                    <Mail className="w-4 h-4" />
+                    <span>Request This Cake via Email</span>
                   </button>
                 </div>
               </div>
